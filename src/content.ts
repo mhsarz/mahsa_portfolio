@@ -40,7 +40,7 @@ export const lab = {
   institution: "York University, Toronto",
   role: "Research Assistant",
   /** e.g. "Sept 2025". Empty = hidden. */
-  startDate: "",
+  startDate: "May 2026",
   supervisor: "Prof. Robert Allison",
   url: "http://percept.eecs.yorku.ca/",
 };
@@ -108,9 +108,9 @@ export const education = {
   school: "York University",
   faculty: "Lassonde School of Engineering · Toronto",
   /** e.g. "April 2027". Empty = hidden. */
-  expectedGraduation: "",
+  expectedGraduation: "April 2028",
   /** e.g. "8.80 / 9.00". Empty = hidden. */
-  gpa: "",
+  gpa: "8.8 / 9.0",
   /** Keep only courses you have taken. Adding codes (e.g. "EECS 4441 Human–Computer Interaction") helps reviewers. */
   coursework: [
     "Human–Computer Interaction",
@@ -133,17 +133,17 @@ export const awards: Award[] = [
   {
     title: "Lassonde Scholarship",
     source: "Lassonde School of Engineering, York University",
-    date: "",
+    date: "2026",
   },
   {
     title: "York Continuing Studies Scholarship",
     source: "York University",
-    date: "",
+    date: "2026",
   },
   {
     title: "Dean’s Honour Roll",
     source: "Lassonde School of Engineering",
-    date: "",
+    date: "2025 – present",
   },
 ];
 
@@ -162,7 +162,7 @@ export const contact = {
   message:
     "I’m applying to master’s programs and open to research, internship, and software roles. If our interests overlap, I’d be glad to connect.",
   /** Empty = hidden. */
-  email: "",
+  email: "mahsaawb.r@gmail.com",
   linkedin: "",
   github: "",
   scholar: "",
