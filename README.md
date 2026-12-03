@@ -21,11 +21,11 @@ automatically.
 ### Still to fill in
 
 - [ ] CV PDF and portrait photo
-- [ ] RA start date (`lab.startDate`)
+- [x] RA start date (`lab.startDate`)
 - [ ] Two research projects (`researchProjects`)
 - [ ] One sentence on master's research goals (`researchInterests.graduateGoal`)
-- [ ] Expected graduation and GPA (`education`)
-- [ ] Award years (`awards`); confirm Dean's Honour Roll
+- [x] Expected graduation and GPA (`education`)
+- [x] Award years (`awards`)
 - [ ] Email, LinkedIn, GitHub (and Google Scholar, if you have one) (`contact`)
 - [ ] Confirm coursework and skills lists match what you have actually done
 
