@@ -29,7 +29,7 @@ automatically.
 - [x] Award years (`awards`)
 - [x] Email, LinkedIn, GitHub
 - [ ] Google Scholar (optional)
-- [ ] Relevant coursework (optional, `education.coursework`)
+- [x] Relevant coursework (add York course codes if you like)
 
 ## Publishing (GitHub Pages)
 

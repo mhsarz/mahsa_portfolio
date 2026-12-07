@@ -207,7 +207,12 @@ export const education = {
   /** Empty = hidden. */
   gpa: "A+ (8.80 / 9.00)",
   /** Keep only courses you have taken. Empty list = hidden. */
-  coursework: [] as string[],
+  coursework: [
+    "Data Structures & Algorithms",
+    "User Interfaces",
+    "Software Design",
+    "Linear Algebra",
+  ] as string[],
 };
 
 export type Award = {
