@@ -21,7 +21,7 @@ automatically.
 ### Still to fill in
 
 - [x] CV PDF
-- [ ] Portrait photo
+- [x] Portrait photo
 - [x] RA start date (`lab.startDate`)
 - [x] Research projects and publications (from CV)
 - [ ] One sentence on master's research goals (`researchInterests.graduateGoal`)

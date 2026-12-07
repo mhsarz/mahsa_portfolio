@@ -15,7 +15,7 @@ export const profile = {
     "CS student & researcher exploring how people see, perceive, and interact in virtual worlds.",
   affiliation: "York University · Virtual Reality & Perception Lab",
   /** Put your photo in /public (e.g. "mahsa.jpg"). Empty = neutral placeholder. */
-  photo: "",
+  photo: "mahsa.jpg",
   /** Your CV PDF in /public. Empty = CV buttons hidden. */
   cv: "Mahsa-Barzegarsakhvidi-CV.pdf",
 };
