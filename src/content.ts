@@ -212,6 +212,8 @@ export const education = {
     "User Interfaces",
     "Software Design",
     "Linear Algebra",
+    "Computer Vision (in progress)",
+    "Human–Computer Interaction (in progress)",
   ] as string[],
 };
 
