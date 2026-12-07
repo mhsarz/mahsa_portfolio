@@ -20,14 +20,16 @@ automatically.
 
 ### Still to fill in
 
-- [ ] CV PDF and portrait photo
+- [x] CV PDF
+- [ ] Portrait photo
 - [x] RA start date (`lab.startDate`)
-- [ ] Two research projects (`researchProjects`)
+- [x] Research projects and publications (from CV)
 - [ ] One sentence on master's research goals (`researchInterests.graduateGoal`)
 - [x] Expected graduation and GPA (`education`)
 - [x] Award years (`awards`)
-- [ ] Email, LinkedIn, GitHub (and Google Scholar, if you have one) (`contact`)
-- [ ] Confirm coursework and skills lists match what you have actually done
+- [x] Email, LinkedIn, GitHub
+- [ ] Google Scholar (optional)
+- [ ] Relevant coursework (optional, `education.coursework`)
 
 ## Publishing (GitHub Pages)
 

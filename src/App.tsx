@@ -1,13 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
+import type { ResearchProject } from "./content";
 import {
   about,
+  authorName,
   awards,
   contact,
   education,
+  experience,
   lab,
   profile,
   projects,
+  publications,
   researchInterests,
   researchProjects,
   skills,
@@ -91,6 +95,7 @@ const sections = [
   { id: "about", label: "About", show: true },
   { id: "research", label: "Research", show: true },
   { id: "projects", label: "Projects", show: projects.length > 0 },
+  { id: "experience", label: "Experience", show: experience.length > 0 },
   { id: "education", label: "Education", show: true },
   { id: "skills", label: "Skills", show: skills.length > 0 },
   { id: "contact", label: "Contact", show: true },
@@ -121,11 +126,46 @@ function CVLink({ className = "button" }: { className?: string }) {
   );
 }
 
-function ResearchArt({ kind }: { kind: "depth" | "attention" }) {
+/** Bold your own name inside an author list. */
+function Authors({ text }: { text: string }) {
+  const parts = text.split(authorName);
+  return (
+    <>
+      {parts.map((part, i) => (
+        <span key={i}>
+          {part}
+          {i < parts.length - 1 && <strong>{authorName}</strong>}
+        </span>
+      ))}
+    </>
+  );
+}
+
+function ResearchArt({ kind }: { kind: ResearchProject["art"] }) {
   return (
     <div className={`artwork art-${kind}`} aria-hidden="true">
       <div className="art-grid" />
-      {kind === "depth" ? (
+      {kind === "compression" ? (
+        <div className="compression-scene">
+          <div className="block-image">
+            {Array.from({ length: 24 }, (_, i) => (
+              <i key={i} style={{ opacity: 0.15 + ((i * 7) % 10) / 14 }} />
+            ))}
+          </div>
+          <div className="smooth-image" />
+          <span className="coordinate">2D / 3D / COMPRESSION</span>
+        </div>
+      ) : kind === "haptic" ? (
+        <div className="haptic-scene">
+          <div className="shape circle" />
+          <div className="shape square" />
+          <svg viewBox="0 0 100 100" className="shape triangle">
+            <path d="M50 8 94 88H6Z" />
+          </svg>
+          <div className="stylus" />
+          <span className="coordinate">TOUCH / SHAPE / HAPTICS</span>
+        </div>
+      ) : kind === "depth" ? (
         <div className="cube-scene">
           <div className="wire-cube" />
           <div className="wire-cube cube-two" />
@@ -379,7 +419,7 @@ export default function App() {
               )}
             </div>
             {visibleResearch.length > 0 && (
-              <div className="research-grid">
+              <div className={`research-grid count-${visibleResearch.length}`}>
                 {visibleResearch.map((item, index) => (
                   <article className="research-card" key={item.title}>
                     <ResearchArt kind={item.art} />
@@ -397,12 +437,18 @@ export default function App() {
                       </div>
                       <h3>{item.title}</h3>
                       {item.summary && <p>{item.summary}</p>}
-                      {(item.contribution || item.tools) && (
+                      {(item.contribution.length > 0 || item.tools) && (
                         <dl className="research-details">
-                          {item.contribution && (
+                          {item.contribution.length > 0 && (
                             <div>
                               <dt>My contribution</dt>
-                              <dd>{item.contribution}</dd>
+                              <dd>
+                                <ul>
+                                  {item.contribution.map((c) => (
+                                    <li key={c}>{c}</li>
+                                  ))}
+                                </ul>
+                              </dd>
                             </div>
                           )}
                           {item.tools && (
@@ -416,6 +462,38 @@ export default function App() {
                     </div>
                   </article>
                 ))}
+              </div>
+            )}
+            {publications.length > 0 && (
+              <div className="publications">
+                <h3>Publications</h3>
+                <ol>
+                  {publications.map((pub) => (
+                    <li className="publication" key={pub.title}>
+                      <div>
+                        <h4>{pub.title}</h4>
+                        <p>
+                          {pub.authors ? <Authors text={pub.authors} /> : pub.role}
+                          {pub.venue && <> · <em>{pub.venue}</em></>}
+                        </p>
+                      </div>
+                      <div className="publication-meta">
+                        {pub.status && <span className="outline-tag">{pub.status}</span>}
+                        {pub.link && (
+                          <a
+                            className="text-link"
+                            href={pub.link}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={`${pub.title} (DOI)`}
+                          >
+                            DOI <Icon name="external" size={14} />
+                          </a>
+                        )}
+                      </div>
+                    </li>
+                  ))}
+                </ol>
               </div>
             )}
           </div>
@@ -474,6 +552,32 @@ export default function App() {
           </section>
         )}
 
+        {/* EXPERIENCE */}
+        {experience.length > 0 && (
+          <section className="section container" id="experience">
+            <Heading id="experience" title="Experience & Leadership" />
+            <div className="experience-list">
+              {experience.map((job) => (
+                <article className="experience-item" key={job.role + job.organization}>
+                  <div className="experience-when">
+                    <span>{job.dates}</span>
+                    <small>{job.location}</small>
+                  </div>
+                  <div>
+                    <h3>{job.role}</h3>
+                    <p className="experience-org">{job.organization}</p>
+                    <ul>
+                      {job.points.map((pt) => (
+                        <li key={pt}>{pt}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* EDUCATION */}
         <section className="section education-section" id="education">
           <div className="container">
@@ -516,6 +620,7 @@ export default function App() {
                       <div>
                         <h3>{award.title}</h3>
                         <p>{award.source}</p>
+                        {award.detail && <p className="award-detail">{award.detail}</p>}
                       </div>
                       {award.date && <span className="award-date">{award.date}</span>}
                     </article>
